@@ -91,9 +91,12 @@ if (isset($_POST['move_messages']) && isset($_POST['msg_id'])) {
             }
             for ($i = 0; $i < $size; ++$i) {
                 $pm = $pm_handler->get($msg[$i]);
-                if ($op === 'in') {
+                if (!is_object($pm)) {
+                    continue;
+                }
+                if ($op === 'in' && $pm->getVar('to_userid') == $GLOBALS['xoopsUser']->getVar('uid')) {
                     $pm_handler->setTosave($pm);
-                } elseif ($op === 'out') {
+                } elseif ($op === 'out' && $pm->getVar('from_userid') == $GLOBALS['xoopsUser']->getVar('uid')) {
                     $pm_handler->setFromsave($pm);
                 }
                 unset($pm);
